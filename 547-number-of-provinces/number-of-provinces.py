@@ -1,17 +1,21 @@
 class Solution:
     def findCircleNum(self, isConnected: List[List[int]]) -> int:
-        visited = set()
-        provinces = 0
+        seen = set()
+        count = 0
 
         def dfs(city):
-            visited.add(city)
-            for cur, connected in enumerate(isConnected[city]):
-                if connected and cur not in visited:
-                    dfs(cur)
-            
-        for i in range(len(isConnected)):
-            if i not in visited:
-                dfs(i)
-                provinces += 1
+            seen.add(city) # add the visited graph node
+            for i, j in enumerate(isConnected[city]):
+                if j and i not in seen:
+                    dfs(i)
 
-        return provinces
+        for i in range(len(isConnected)):
+
+            if i not in seen:
+                dfs(i)
+
+                count +=1
+
+        return count
+
+
